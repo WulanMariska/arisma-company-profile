@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Helpers;
+
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class UploadHelper
+{
+    public static function upload(
+        UploadedFile $file,
+        string $directory
+    ): string {
+        $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+
+        return $file->storeAs($directory, $filename, 'public');
+    }
+
+    public static function delete(?string $path): void
+    {
+        if ($path && Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
+    }
+}

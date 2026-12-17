@@ -1,0 +1,32 @@
+
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/InterVariable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --font-brand: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-navy: #0b1a44;
+    --color-brand-gold: #f5c518;
+
+    --text-2xs: 0.625rem;
+    --text-hero: 3.25rem;
+}
+
+[x-cloak] {
+    display: none !important;
+}
